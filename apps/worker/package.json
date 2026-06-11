@@ -15,6 +15,7 @@
     "@selfceleb/shared": "workspace:*",
     "@supabase/supabase-js": "^2.45.0",
     "hono": "^4.6.0",
+    "jose": "^6.2.3",
     "node-cron": "^3.0.3",
     "pg-boss": "^10.1.0",
     "zod": "^3.23.0"

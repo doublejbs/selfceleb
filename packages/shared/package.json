@@ -5,7 +5,8 @@
   "type": "module",
   "exports": {
     "./enums/*": "./src/enums/*.ts",
-    "./types/*": "./src/types/*.ts"
+    "./types/*": "./src/types/*.ts",
+    "./types/Dto/*": "./src/types/Dto/*.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"
