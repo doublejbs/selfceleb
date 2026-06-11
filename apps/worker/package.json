@@ -1,0 +1,30 @@
+{
+  "name": "@selfceleb/worker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/Main.ts",
+    "start": "tsx src/Main.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.30.0",
+    "@hono/node-server": "^1.13.0",
+    "@selfceleb/shared": "workspace:*",
+    "@supabase/supabase-js": "^2.45.0",
+    "hono": "^4.6.0",
+    "jose": "^6.2.3",
+    "node-cron": "^3.0.3",
+    "pg-boss": "^10.1.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/node-cron": "^3.0.11",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

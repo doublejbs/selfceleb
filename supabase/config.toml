@@ -1,0 +1,44 @@
+# Supabase 로컬 개발 설정 (Supabase CLI 표준 형식)
+# 프로젝트 식별자. 로컬 스택 컨테이너 이름 접두사로 사용된다.
+project_id = "selfceleb"
+
+[api]
+enabled = true
+# PostgREST가 노출되는 포트.
+port = 54321
+# 노출할 스키마. extensions 스키마는 일부 확장 함수 접근용.
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+# 한 번에 반환되는 최대 행 수.
+max_rows = 1000
+
+[db]
+# Postgres가 노출되는 포트.
+port = 54322
+# 로컬 셰도우 DB 포트(마이그레이션 diff 용).
+shadow_port = 54320
+# 로컬 Postgres 메이저 버전. Supabase 프로덕션과 맞춘다.
+major_version = 15
+
+[studio]
+enabled = true
+# Supabase Studio가 노출되는 포트.
+port = 54323
+
+[auth]
+enabled = true
+# 로컬에서 사용자에게 노출되는 사이트 URL.
+site_url = "http://localhost:3000"
+# 인증 후 리다이렉트를 허용할 URL 목록(모바일 OAuth 콜백 등 추가).
+additional_redirect_urls = ["http://localhost:3000"]
+# JWT 만료(초). 기본 1시간.
+jwt_expiry = 3600
+# 리프레시 토큰 회전 사용.
+enable_refresh_token_rotation = true
+# 회원가입 허용 여부.
+enable_signup = true
+
+[storage]
+enabled = true
+# 업로드 파일 최대 크기. 사진 원본(장변 ~2048px) 수용.
+file_size_limit = "50MiB"

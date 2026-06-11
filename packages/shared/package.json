@@ -1,0 +1,17 @@
+{
+  "name": "@selfceleb/shared",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./enums/*": "./src/enums/*.ts",
+    "./types/*": "./src/types/*.ts",
+    "./types/Dto/*": "./src/types/Dto/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}
