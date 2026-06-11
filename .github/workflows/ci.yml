@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # pnpm 버전은 루트 package.json의 packageManager 필드(pnpm@11.5.3)를 따른다.
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Type check (shared + worker)
+        run: pnpm --filter @selfceleb/shared --filter @selfceleb/worker exec tsc --noEmit
+
+      - name: Worker tests
+        run: pnpm --filter @selfceleb/worker test
+
+      # 모바일 typecheck/test는 Expo 네이티브 정합(`npx expo install --fix`)이 필요해 초기 CI에서 제외한다.
+      # TODO: Expo 통합 안정화 후 추가.
+      # - run: pnpm --filter @selfceleb/mobile exec tsc --noEmit
+      # - run: pnpm --filter @selfceleb/mobile test
